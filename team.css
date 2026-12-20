@@ -1,0 +1,28 @@
+.team-page main, .team-page main * { font-family: 'Newsreader', Georgia, serif; }
+.team-page main > section.vision { min-height: 0; padding-top: 118px; padding-bottom: 40px; }
+.team-page .vision .eyebrow { display: block; color: var(--lime); font-size: 14px; letter-spacing: .12em; }
+.team-page .vision h1 { max-width: 900px; margin: 18px 0 0; font-size: clamp(42px, 5.6vw, 76px); font-weight: 500; line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+.team-page .vision-bottom { display: block; margin-top: 22px; }
+.team-page .vision-bottom p { max-width: 740px; font-size: 20px; line-height: 1.6; }
+.team-page .vision .button { margin-top: 24px; }
+.team-profiles { padding: 40px 5% 64px; background: #f4f3ed; }
+.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 36px; max-width: 1160px; margin: 0 auto; }
+.team-profile { min-width: 0; }
+.team-photo { display: block; width: 100%; max-width: 260px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; border: 1px solid #183b2b14; border-radius: 6px; background: #e9eddf; }
+.team-photo-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; border: 1px solid #ced5c5; background: #e9eddf; color: #677266; }
+.team-photo-placeholder svg { width: 80px; height: 80px; stroke: #8c9b81; stroke-width: 1.5; }
+.team-photo-placeholder span { font-size: 18px; }
+.team-profile-copy { padding-top: 26px; }
+.team-profile h2 { margin: 0 0 8px; color: var(--forest); font-size: 32px; line-height: 1.1; font-weight: 500; letter-spacing: -.02em; }
+.team-role { margin: 0 0 16px; color: #80560c; font-size: 18px; line-height: 1.4; font-weight: 600; }
+.team-bio { margin: 0; color: #53634f; font-size: 19px; line-height: 1.65; }
+@media (max-width: 900px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+ .team-page main > section.vision { padding: 100px 24px 30px; }
+ .team-page .vision-bottom p { font-size: 18px; }
+ .team-profiles { padding: 30px 24px 48px; }
+ .team-grid { grid-template-columns: minmax(0, 1fr); max-width: 440px; gap: 44px; }
+ .team-profile-copy { padding-top: 22px; }
+ .team-profile h2 { font-size: 30px; }
+ .team-bio { font-size: 18px; }
+}

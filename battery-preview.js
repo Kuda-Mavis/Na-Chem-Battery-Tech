@@ -1,0 +1,38 @@
+const batteryModels = document.querySelectorAll('.battery-preview model-viewer');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function setBatteryRotation(rotate) {
+  batteryModels.forEach(model => model.toggleAttribute('auto-rotate', rotate));
+}
+
+setBatteryRotation(!reducedMotion.matches);
+reducedMotion.addEventListener('change', event => setBatteryRotation(!event.matches));
+const previewStatus = document.querySelector('.battery-preview-status');
+function updatePreviewStatus() {
+  const loaded = [...batteryModels].filter(model => model.loaded).length;
+  if (loaded === batteryModels.length) previewStatus.hidden = true;
+}
+batteryModels.forEach(model => {
+  // Ordinary wheel gestures scroll the page; pinch/Ctrl+wheel zoom the model.
+  model.addEventListener('wheel', event => {
+    if (!event.ctrlKey && !event.metaKey) event.stopImmediatePropagation();
+  }, { capture: true, passive: true });
+  const showModel = () => {
+    model.closest('.battery-model-slot').classList.add('is-loaded');
+    updatePreviewStatus();
+  };
+  model.addEventListener('load', showModel);
+  model.addEventListener('error', () => {
+    model.closest('.battery-model-slot').classList.remove('is-loaded');
+    previewStatus.hidden = false;
+  });
+  if (model.loaded) showModel();
+});
+customElements.whenDefined('model-viewer').then(() => {
+  batteryModels.forEach(model => {
+    if (model.loaded) {
+      model.closest('.battery-model-slot').classList.add('is-loaded');
+    }
+  });
+  updatePreviewStatus();
+});

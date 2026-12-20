@@ -1,0 +1,64 @@
+.global-reach {
+  --reach-orange: #d85a1b;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: clamp(28px, 4vw, 76px);
+  align-items: center;
+  padding: clamp(70px, 9vw, 140px) 6%;
+  background: #eee8dc;
+  color: var(--forest);
+}
+.global-reach-intro { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-bottom: 42px; border-bottom: 1px solid #183b2b26; }
+.global-reach-intro h2 { margin: 0; font: 900 clamp(43px, 5vw, 75px)/1.06 var(--font-navigation); letter-spacing: -.04em; }
+.global-reach-intro h2 em { font: inherit; }
+.global-reach-intro p { margin: 0; max-width: 470px; flex: 0 1 470px; text-align: left; text-wrap: pretty; color: #53604e; font: 400 20px/1.65 var(--font-primary); }
+.global-reach-copy { min-width: 0; transform: translateY(-16px); }
+.global-reach-copy h3 { margin: 0; font: 900 clamp(24px, 2.2vw, 36px)/1.06 var(--font-navigation); letter-spacing: -.04em; }
+.global-reach-copy h3 > span { display: block; white-space: nowrap; }
+.global-reach-copy h3 > span:first-child { font-size: 1.06em; }
+.global-reach-copy h3 > span + span { margin-top: .65em; font-size: .94em; }
+.reach-title-ending { white-space: nowrap; }
+.global-reach-description { margin: 24px 0 0; max-width: 44ch; font: 400 20px/1.65 var(--font-primary); }
+.global-reach-principles { margin: 0; max-width: 470px; }
+.global-reach-principles > div { position: relative; padding: 19px 0 19px 23px; border-top: 1px solid #183b2b26; }
+.global-reach-principles > div::before { content: ''; position: absolute; left: 0; top: 26px; width: 7px; height: 7px; border: 1px solid var(--forest); border-radius: 50%; }
+.global-reach-principles dt { font: 700 16px/1.4 var(--font-navigation); }
+.global-reach-principles dd { margin: 7px 0 0; font: 400 20px/1.5 var(--font-primary); }
+.global-reach-map { min-width: 0; margin: 0; }
+.global-reach-map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.reach-route, .reach-energy { fill: none; stroke-linecap: round; }
+.reach-route { stroke: var(--reach-orange); stroke-width: 1.8; opacity: .65; }
+.reach-energy { stroke: #f56c20; stroke-width: 4.5; stroke-dasharray: 4 96; }
+.reach-destination { fill: var(--reach-orange); stroke: #eee8dc; stroke-width: 1.5; }
+.reach-origin { fill: var(--reach-orange); stroke: #eee8dc; stroke-width: 2; }
+.reach-origin-halo { fill: #ed772733; stroke: var(--reach-orange); transform-box: fill-box; transform-origin: center; }
+.reach-connection { outline: none; }
+.reach-connection:hover .reach-route, .reach-connection:focus .reach-route { stroke-width: 3; opacity: 1; }
+.reach-connection:hover .reach-destination, .reach-connection:focus .reach-destination { r: 7; stroke: var(--forest); stroke-width: 2; }
+/* The static map remains visible without JavaScript. Enhancement starts all
+   animation clocks paused until the observer reports sufficient visibility. */
+.reach-enhanced .reach-route { stroke-dasharray: 100; animation: reach-draw 2.6s ease-out var(--route-delay) both; }
+.reach-enhanced .reach-energy { animation: reach-flow 3.6s linear calc(2.6s + var(--route-delay)) infinite both; }
+.reach-enhanced .reach-origin-halo { animation: reach-pulse 3s ease-out infinite; }
+.reach-enhanced .reach-route, .reach-enhanced .reach-energy, .reach-enhanced .reach-origin-halo { animation-play-state: paused; }
+.reach-enhanced.is-running .reach-route, .reach-enhanced.is-running .reach-energy, .reach-enhanced.is-running .reach-origin-halo { animation-play-state: running; }
+@keyframes reach-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes reach-flow { 0% { stroke-dashoffset: 100; opacity: 0; } 5% { opacity: 1; } 95% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes reach-pulse { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.7); opacity: 0; } }
+@media (max-width: 900px) {
+  .global-reach { grid-template-columns: 1fr; gap: 38px; }
+  .global-reach-intro { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .global-reach-intro h2 { font-size: 45px; }
+  .global-reach-intro p { flex: initial; max-width: 100%; }
+  .global-reach-copy h3 { font-size: clamp(21px, 5.5vw, 36px); }
+  .global-reach-description, .global-reach-principles { max-width: 650px; }
+}
+@media (max-width: 480px) {
+  .global-reach { padding: 64px 5%; }
+  .global-reach-description, .global-reach-principles dd { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reach-enhanced .reach-route, .reach-enhanced .reach-energy, .reach-enhanced .reach-origin-halo { animation: none; }
+  .reach-enhanced .reach-route { stroke-dasharray: none; stroke-dashoffset: 0; }
+  .reach-energy { display: none; }
+}

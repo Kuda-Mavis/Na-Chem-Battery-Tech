@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183b2b">
+  <meta name="description" content="Discuss sodium-ion batteries, sodium-sulfur batteries and stationary energy storage research with Na-Chem Battery Tech Pvt Ltd.">
+  <title>Inquire — Na-Chem Battery Tech Pvt Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;900&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Style.css">
+  <link rel="stylesheet" href="inquire.css?v=2">
+  <script src="scroll-progress.js" defer></script>
+</head>
+<body class="inner-page inquiry-page">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="header">
+    <a class="logo header-mark" href="index.html" aria-label="Na-Chem Battery Tech Pvt Ltd home"><img class="company-logo" src="assets/logo.png" alt="Na-Chem Battery Tech" width="397" height="133"></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="index.html#technology">Technology</a>
+      <a href="index.html#applications">Applications</a>
+      <a href="vision.html">Vision</a>
+      <a href="blog.html">Blog</a>
+      <a class="nav-contact" href="inquire.html" aria-current="page">Inquire</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="inquiry-hero" aria-labelledby="inquiry-title">
+      <div class="inquiry-wrap">
+        <span class="inquiry-kicker">Inquire</span>
+        <h1 id="inquiry-title">Let’s talk.</h1>
+        <p>Questions about sodium-ion or sodium-sulfur batteries, stationary storage or collaboration? Tell us what you have in mind.</p>
+      </div>
+    </section>
+    <section class="inquiry-main" aria-label="Inquiry form">
+      <div class="inquiry-wrap inquiry-grid">
+        <div class="inquiry-details">
+          <span class="inquiry-kicker">Reach the team</span>
+          <h2>We are here to help.</h2>
+          <p>We will respond to your query within 24 hours.</p>
+        </div>
+      <!-- Connect this form to the company's inquiry service before launch. -->
+      <form class="inquiry-form" id="inquiry-form">
+        <div class="form-fields">
+          <div class="inquiry-name-fields">
+            <label>First name *<input name="firstName" autocomplete="given-name" required maxlength="60"></label>
+            <label>Last name *<input name="lastName" autocomplete="family-name" required maxlength="60"></label>
+          </div>
+          <label>Your email *<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          <fieldset class="email-type full-width">
+            <legend>Is this a personal or work email? *</legend>
+            <label class="email-option"><span class="email-option-title">Personal</span><span class="email-option-box"><input type="radio" name="email_type" value="personal" required><span>For individual inquiries</span></span></label>
+            <label class="email-option"><span class="email-option-title">Work</span><span class="email-option-box"><input type="radio" name="email_type" value="work" required><span>On behalf of an organisation</span></span></label>
+          </fieldset>
+          <label id="organisation-field" hidden><span id="organisation-label">Organisation</span><input disabled name="organisation" autocomplete="organization" maxlength="200" placeholder="Organisation name"></label>
+          <label>What can we help with? *<select name="interest" required><option value="" disabled selected>Select an option</option><option>Grid-scale energy storage</option><option>Sodium-ion batteries</option><option>Sodium-sulfur batteries</option><option>Research or collaboration</option><option>Arrange a visit</option><option>Other inquiry</option></select></label>
+          <label class="full-width">Your message *<textarea name="message" rows="4" required maxlength="5000"></textarea></label>
+          <div class="full-width form-submit"><div class="inquiry-actions"><button class="button button-dark" type="submit">Send inquiry</button><button class="button draft-button" type="button" id="save-draft">Save draft</button></div><p id="inquiry-status" role="status"></p></div>
+        </div>
+      </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html" aria-label="Na-Chem Battery Tech Pvt Ltd home"><img class="company-logo" src="assets/logo.png" alt="Na-Chem Battery Tech" width="397" height="133"></a>
+      </div>
+      <nav class="footer-column" aria-label="Company links">
+        <h2>Company</h2>
+        <a href="team.html">Our team</a>
+        <a href="careers.html">Careers</a>
+        <a href="scientific-corner.html">Scientific corner</a>
+      </nav>
+      <div class="footer-column">
+        <h2>Visit</h2>
+        <a href="inquire.html?interest=visit#inquiry-form">Discuss a visit</a>
+      </div>
+      <div class="footer-column">
+        <h2>Contact</h2>
+        <a href="inquire.html">Make an inquiry</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copyright">© <span id="year">2026</span> Na-Chem Battery Tech Pvt Ltd</span>
+      <nav class="footer-legal" aria-label="Legal links">
+        <a href="imprint.html">Imprint</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const inquiryForm = document.querySelector('#inquiry-form');
+    function updateSendButton() {
+      const emailType = inquiryForm.elements.namedItem('email_type').value;
+      const isWork = emailType === 'work';
+      const organisation = inquiryForm.elements.namedItem('organisation');
+      document.querySelector('#organisation-field').hidden = !emailType;
+      organisation.disabled = !emailType;
+      document.querySelector('#organisation-label').textContent = isWork ? 'Organisation *' : 'Organisation (optional)';
+      organisation.required = isWork;
+
+    }
+    const draftKey = 'na-chem-inquiry-draft-v1';
+    const inquiryStatus = document.querySelector('#inquiry-status');
+    const draftFields = ['firstName', 'lastName', 'email', 'email_type', 'organisation', 'interest', 'message'];
+    try {
+      const savedDraft = localStorage.getItem(draftKey);
+      if (savedDraft) {
+        const draft = JSON.parse(savedDraft);
+        if (draft && typeof draft === 'object') {
+          for (const name of draftFields) {
+            if (typeof draft[name] === 'string') inquiryForm.elements.namedItem(name).value = draft[name];
+          }
+          inquiryStatus.textContent = 'Your saved draft has been restored.';
+        }
+      }
+    } catch {
+      inquiryStatus.textContent = 'Saved drafts could not be loaded in this browser.';
+    }
+    document.querySelector('#save-draft').addEventListener('click', () => {
+      const draft = Object.fromEntries(draftFields.map(name => [name, inquiryForm.elements.namedItem(name).value]));
+      try {
+        localStorage.setItem(draftKey, JSON.stringify(draft));
+        inquiryStatus.textContent = 'Draft saved on this browser. Your inquiry has not been sent.';
+      } catch {
+        inquiryStatus.textContent = 'This browser could not save your draft. Keep this page open to retain your entries.';
+      }
+    });
+    if (new URLSearchParams(window.location.search).get('interest') === 'visit') {
+      const form = document.querySelector('#inquiry-form');
+      form.elements.namedItem('interest').value = 'Arrange a visit';
+      form.elements.namedItem('message').value = 'I would like to arrange a visit to Na-Chem Battery Tech Pvt Ltd. Please let me know the available dates and how to organise a visit.';
+    }
+    inquiryForm.addEventListener('input', updateSendButton);
+    inquiryForm.addEventListener('change', updateSendButton);
+    window.addEventListener('pageshow', updateSendButton);
+    updateSendButton();
+    inquiryForm.addEventListener('submit', event => {
+      event.preventDefault();
+      updateSendButton();
+      if (!inquiryForm.reportValidity()) return;
+      document.querySelector('#inquiry-status').textContent = 'Online sending is not available yet. Your inquiry has not been sent.';
+    });
+    const header = document.querySelector('.header');
+    function updateHeader() {
+      header.classList.toggle('is-scrolled', window.scrollY > 48);
+    }
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('pageshow', updateHeader);
+    updateHeader();
+    const toggle = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('#navigation');
+    function closeMenu() { toggle.setAttribute('aria-expanded', 'false'); navigation.classList.remove('open'); }
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open)); navigation.classList.toggle('open', open);
+    });
+    navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

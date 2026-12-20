@@ -1,0 +1,2 @@
+Tool: built-in image_gen
+Prompt set: For each of the six application photos, replace only the existing battery cabinet symbols and generic branding with the provided Na-Chem Battery Tech logo. Match cabinet perspective, lighting and texture. Preserve scenery, unrelated signage, composition and aspect ratio. No corner badges.

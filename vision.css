@@ -1,0 +1,36 @@
+.vision-detail-page main, .vision-detail-page main * { font-family: 'Newsreader', Georgia, serif; }
+.vision-detail-page main > section.vision { min-height: 0; padding-top: 118px; padding-bottom: 40px; }
+.vision-detail-page .eyebrow { display: block; font-size: 14px; letter-spacing: .12em; }
+.vision-detail-page .vision .eyebrow { color: var(--lime); }
+.vision-detail-page .vision h1 { max-width: 900px; margin: 18px 0 0; font-size: clamp(42px, 5.6vw, 76px); font-weight: 500; line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+.vision-detail-page .vision-bottom { display: block; margin-top: 22px; }
+.vision-detail-page .vision-bottom p { max-width: 740px; font-size: 20px; line-height: 1.6; }
+.vision-outlook { background: var(--sage); }
+.vision-outlook-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: clamp(28px, 5vw, 80px); }
+.vision-detail-page h2 { margin: 18px 0 24px; font-size: clamp(34px, 4vw, 52px); line-height: 1.1; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
+.vision-outlook-copy > p, .vision-priorities-heading > p { max-width: 620px; font-size: 20px; line-height: 1.65; color: #53634f; }
+.vision-outlook-copy > p + p { margin-top: 18px; }
+.vision-image { min-width: 0; margin: 0; }
+.vision-image img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+.vision-image figcaption { margin-top: 12px; color: #53634f; font-size: 14px; }
+.vision-detail-page .vision-priorities { background: #f4f3ed; }
+.vision-priorities-heading { max-width: 760px; margin-bottom: 44px; }
+.vision-detail-page .feature-grid { margin-bottom: 0; }
+.vision-detail-page .feature-grid article { padding-top: 54px; }
+.vision-detail-page .feature-number { left: 0; right: auto; top: 22px; }
+.vision-detail-page .feature-grid article + article .feature-number { left: 30px; }
+.vision-detail-page .feature-grid h3 { margin: 14px 0; font-size: 30px; font-weight: 500; }
+.vision-detail-page .feature-grid p { max-width: 340px; font-size: 19px; line-height: 1.65; }
+.vision-research { background: var(--sage); }
+.vision-research .vision-outlook-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.vision-outlook-copy .button { margin-top: 16px; }
+@media (max-width: 1000px) {
+  .vision-outlook-grid, .vision-research .vision-outlook-grid { grid-template-columns: minmax(0, 1fr); }
+  .vision-detail-page .feature-grid article + article .feature-number { left: 0; }
+}
+@media (max-width: 600px) {
+  .vision-detail-page main > section.vision { padding: 100px 24px 30px; }
+  .vision-detail-page .vision-bottom p { font-size: 18px; }
+  .vision-detail-page main > section:not(.vision) { padding: 36px 24px 48px; }
+  .vision-outlook-copy > p, .vision-priorities-heading > p { font-size: 18px; }
+}

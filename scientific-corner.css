@@ -1,0 +1,25 @@
+.scientific-page main, .scientific-page main * { font-family: 'Newsreader', Georgia, serif; }
+.scientific-page main > section.vision { min-height: 0; padding-top: 118px; padding-bottom: 40px; }
+.scientific-page .vision .eyebrow { display: block; color: var(--lime); font-size: 14px; letter-spacing: .12em; }
+.scientific-page .vision h1 { max-width: 900px; margin: 18px 0 0; font-size: clamp(42px, 5.6vw, 76px); font-weight: 500; line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+.scientific-page .vision-bottom { display: block; margin-top: 22px; }
+.scientific-page .vision-bottom p { max-width: 740px; font-size: 20px; line-height: 1.6; }
+.scientific-page .vision .button { margin-top: 24px; }
+.publications { background: var(--sage); color: var(--forest); }
+.publications-content { width: 100%; margin: 0; }
+.publications .eyebrow { display: block; margin-bottom: 18px; font-size: 14px; letter-spacing: .12em; }
+.publications h2 { font-size: clamp(36px, 4.5vw, 52px); font-weight: 500; letter-spacing: -.035em; }
+.publications-intro { max-width: 680px; margin: 22px 0 36px; font-size: 20px; line-height: 1.6; }
+.publication-list { border-top: 1px solid #183b2b30; }
+.publications-empty { margin: 0; padding-top: 28px; color: #53634f; font-size: 20px; line-height: 1.6; }
+.publication { padding: 32px 0; border-bottom: 1px solid #183b2b30; }
+.publication-meta { margin: 0 0 12px; color: #53634f; font-size: 16px; }
+.publication h3 { max-width: 900px; margin: 0 0 12px; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; font-weight: 500; }
+.publication p:not(.publication-meta) { max-width: 740px; font-size: 19px; line-height: 1.6; }
+.publication-authors { color: #53634f; }
+.publication-link { display: inline-block; margin-top: 12px; text-decoration: underline; text-underline-offset: 5px; font-size: 18px; }
+@media (max-width: 600px) {
+  .scientific-page main > section.vision { padding: 100px 24px 30px; }
+  .scientific-page .vision-bottom p { font-size: 18px; }
+  .publications { padding: 36px 24px 48px; }
+}

@@ -1,0 +1,195 @@
+.chemistry-story{position:relative;background:var(--paper);color:var(--forest);padding:0 5%;}
+.story-sticky{padding:100px 0 36px;max-width:1440px;margin:auto;}
+.story-eyebrow{font:600 12px var(--font-navigation);letter-spacing:.12em;margin:0 0 20px;color:var(--muted)}
+.story-heading h1{font-size:clamp(36px,4.7vw,72px);margin:0 0 48px;line-height:1.08;letter-spacing:-.045em}
+.story-heading h1 span{display:block;color:#87917f;font-weight:400;margin-top:8px}
+.story-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:6%;align-items:start}
+.story-chart-heading{display:flex;flex-direction:column;gap:5px;font:14px/1.5 var(--font-navigation)}
+.story-chart-heading span{color:var(--muted);font-size:12px}
+.story-chart svg{width:100%;height:auto;display:block;margin:16px 0 0;overflow:visible}
+.story-plot{opacity:0;visibility:hidden;transition:opacity .45s ease}
+.story-plot.is-active{opacity:1;visibility:visible}
+.chart-grid{stroke:#d5dbce;stroke-width:1;stroke-dasharray:3 5;fill:none}
+.chart-solar{fill:#d9e7b3}.chart-storage{fill:#738b60;opacity:.85}.chart-demand{fill:none;stroke:#183b2b;stroke-width:4;stroke-linecap:round}
+.chart-labels{font:15px var(--font-navigation);fill:#677266}.chart-connector{stroke:#9bab8b;stroke-width:3;fill:none}
+.chart-element{fill:#e3e9dc;stroke:#9bab8b;stroke-width:2}.chart-atomic{font:20px var(--font-navigation);fill:#677266}.chart-na{font:900 90px var(--font-navigation);fill:#183b2b}.chart-element-label{font:22px var(--font-navigation);fill:#183b2b}
+.chart-node{fill:#183b2b}.chart-route-label{font:22px var(--font-navigation);fill:#183b2b}.chart-source{font:700 25px var(--font-navigation);fill:#f7f8f2}
+.chart-route-box{fill:#e3e9dc;stroke:#c5cebc}.chart-route-title{font:700 25px var(--font-navigation);fill:#183b2b}.chart-route-caption{font:16px var(--font-navigation);fill:#677266}
+.story-legend{display:flex;flex-wrap:wrap;gap:16px;font:12px var(--font-navigation);margin-top:12px;min-height:18px}.story-legend span{display:flex;align-items:center;gap:7px}.story-legend i{width:12px;height:12px;border-radius:2px}.legend-solar{background:#d9e7b3}.legend-storage{background:#738b60}.legend-demand{background:#183b2b}
+.story-chart-note{font:11px/1.5 var(--font-navigation);color:var(--muted);margin:14px 0 0}
+.story-step{border-top:1px solid #ced5c5}.story-step.is-active{border-top:2px solid var(--forest)}
+.story-step button{width:100%;border:0;background:none;cursor:pointer;text-align:left;display:flex;align-items:baseline;gap:8px;padding:18px 0;color:#8a9383;font:400 clamp(20px,2.5vw,36px)/1.2 var(--font-navigation)}
+.story-step button>span{font-size:11px;margin-right:8px}.story-step button strong{font-weight:900}.story-step button i{font-size:20px;font-style:normal;margin-left:auto}.story-step.is-active button{color:var(--forest)}
+.story-answer{padding:0 0 24px}.story-answer h2{font:700 clamp(18px,1.65vw,24px)/1.3 var(--font-navigation);letter-spacing:-.02em;margin:0 0 12px}.story-answer p{font-size:20px;line-height:1.6;color:var(--muted);margin:0}.story-answer .text-link{display:inline-block;margin-top:14px;font-size:17px}
+.story-inquire{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:18px 0;font:500 14px var(--font-navigation)}
+.story-scroll-hint{display:flex;align-items:center;gap:20px;margin-top:36px;font:10px var(--font-navigation);letter-spacing:.1em;color:var(--muted)}.story-scroll-hint>div{flex:1;height:2px;background:#dbe1d3}.story-scroll-hint i{display:block;height:100%;width:33.333%;background:#183b2b;transition:width .3s}
+@media(min-width:901px) and (min-height:700px){.chemistry-story.story-enhanced{height:260vh}.story-enhanced .story-sticky{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center}.story-enhanced .story-layout{min-height:370px}}
+@media(max-width:900px){.story-sticky{padding-top:65px}.story-heading h1{margin-bottom:30px}.story-layout{grid-template-columns:1fr;gap:32px}.story-chart{max-width:640px}.story-step button{font-size:25px}.story-scroll-hint{display:none}.story-answer p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.story-plot,.story-scroll-hint i{transition:none}.chemistry-story.story-enhanced{height:auto}.story-enhanced .story-sticky{position:relative;min-height:0}}
+
+/* Follow the site's title and body type pairing throughout the story. */
+.story-chart-heading,
+.story-chart-heading span,
+.story-legend,
+.story-chart-note,
+.story-inquire {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  line-height: 1.65;
+}
+.story-chart-heading strong { font-weight: 600; }
+.story-chart-heading span,
+.story-legend,
+.story-chart-note { font-size: 16px; }
+.story-answer h2 {
+  font-family: var(--font-navigation);
+  font-weight: 900;
+  font-style: normal;
+  letter-spacing: -.04em;
+}
+.story-heading h1 span { font-weight: 900; }
+.story-answer p { font-family: var(--font-primary); }
+.chart-labels,
+.chart-element-label,
+.chart-route-label,
+.chart-route-caption {
+  font-family: var(--font-primary);
+  font-size: 20px;
+}
+@media (max-width: 900px) {
+  .story-chart-heading, .story-inquire { font-size: 18px; }
+}
+
+/* Restore the original deep green surface for the energy story. */
+.chemistry-story { background: #0c1813; color: var(--paper); }
+.story-heading h1 span { color: #bac8b5; }
+.story-chart-heading span,
+.story-chart-note,
+.story-answer p { color: #bac8b5; }
+.story-step { border-color: #ffffff30; }
+.story-step.is-active { border-color: #d9f279; }
+.story-step button { color: #94a48f; }
+.story-step.is-active button,
+.story-answer h2,
+.story-inquire,
+.story-answer .text-link { color: var(--paper); }
+.story-inquire { border-color: #ffffff30; }
+.chart-grid { stroke: #ffffff25; }
+.chart-demand { stroke: #d9f279; }
+.chart-labels { fill: #bac8b5; }
+.legend-demand { background: #d9f279; }
+.chart-connector { stroke: #9bab8b; }
+.chart-element, .chart-route-box { fill: #183b2b; stroke: #6d8262; }
+.chart-na, .chart-element-label, .chart-route-label, .chart-route-title { fill: #f7f8f2; }
+.chart-atomic, .chart-route-caption { fill: #bac8b5; }
+.chart-node { fill: #d9f279; }
+.chart-source { fill: #183b2b; }
+
+
+/* Match the application card titles without numbered prefixes. */
+.story-step button {
+  font-family: var(--font-navigation);
+  font-size: clamp(24px, 2.25vw, 38px);
+  font-weight: 900;
+  font-style: normal;
+  letter-spacing: -.04em;
+  line-height: 1.06;
+}
+.story-step button strong { font-weight: inherit; }
+
+
+/* Give the changing chart headings more presence. */
+.story-chart-heading { font-size: 23px; }
+.story-chart-heading span { font-size: 19px; }
+.story-chart-note:empty { display: none; }
+@media (max-width: 900px) {
+  .story-chart-heading { font-size: 21px; }
+  .story-chart-heading span { font-size: 18px; }
+}
+
+
+/* A compact periodic-table tile gives sodium a clearer identity. */
+.chart-source-tile { fill: #d9f279; stroke: #efffb8; stroke-width: 1; }
+.chart-source { font-family: var(--font-navigation); font-size: 39px; font-weight: 900; fill: #183b2b; letter-spacing: -1px; }
+.chart-source-number { font: 500 13px var(--font-navigation); fill: #36512c; }
+.chart-source-name { font: 500 13px var(--font-navigation); fill: #36512c; }
+
+/* Keep the explanation headings and statements in a regular weight. */
+.story-step button,
+.story-step button strong,
+.story-answer h2 { font-weight: 400; }
+
+/* Emphasize “now” and give its opening statement a body-text treatment. */
+.story-step:first-child button strong { font-weight: 900; }
+.story-step:first-child .story-answer h2 {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .story-step:first-child .story-answer h2 { font-size: 18px; }
+}
+
+/* Consistent emphasis and body typography across all three explanations. */
+.story-step button strong { font-weight: 900; }
+.story-step .story-answer h2,
+.story-step:first-child .story-answer h2 {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .story-step .story-answer h2,
+  .story-step:first-child .story-answer h2 { font-size: 18px; }
+}
+
+/* Slightly smaller labels within the chemistry diagram boxes. */
+.chart-route-title { font-size: 22px; }
+.chart-route-caption { font-size: 18px; }
+
+/* Mobile chapters keep each diagram beside its own explanation in reading order. */
+.story-step-visual, .story-diagram-compact, .story-panel-meta, .story-panel-progress { display: none; }
+@media (max-width: 900px) {
+  .chemistry-story { padding-inline: clamp(22px, 6vw, 48px); }
+  .story-sticky, .story-scroll-mobile .story-sticky { padding: 64px 0 40px; }
+  .story-heading { padding-bottom: 38px; border-bottom: 1px solid #ffffff26; }
+  .story-heading h1 { margin: 0; max-width: 19ch; font: 900 clamp(32px, 7.5vw, 52px)/1.08 var(--font-navigation); letter-spacing: -.045em; text-wrap: balance; }
+  .story-heading h1 span { margin-top: 12px; font-size: 1em; font-weight: 900; color: #bac8b5; line-height: 1.08; }
+  .story-layout, .story-scroll-mobile .story-layout { display: block; }
+  .story-mobile-ready .story-chart { display: none; }
+  .story-step, .story-scroll-mobile .story-step { min-height: 0; padding: 32px 0 40px; border-top: 0; border-bottom: 1px solid #ffffff26; }
+  .story-step:last-child { border-bottom: 0; padding-bottom: 0; }
+  .story-step button { padding: 0; margin-bottom: 20px; flex-wrap: wrap; gap: 6px; color: var(--paper); font-size: clamp(24px, 5vw, 32px); line-height: 1.2; }
+  .story-step-visual { display: block; margin: 0 0 24px; padding: 8px 0; }
+  .story-step-visual svg { display: block; width: 100%; height: auto; max-height: 390px; overflow: visible; }
+  .story-step-visual .story-diagram-wide { display: none; }
+  .story-step-visual .story-diagram-compact { display: inline; }
+  .story-answer { padding: 0; }
+  .story-step .story-answer h2, .story-step:first-child .story-answer h2 { margin-bottom: 12px; font-size: 20px; line-height: 1.45; color: var(--paper); }
+  .story-answer p { max-width: 54ch; font-size: 18px; line-height: 1.65; }
+  .story-scroll-mobile .story-step-visual { opacity: .65; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+  .story-scroll-mobile .story-step.is-active .story-step-visual { opacity: 1; transform: translateY(0); }
+  .story-scroll-mobile .story-step.is-active .chart-connector,
+  .story-scroll-mobile .story-step.is-active .chart-demand { animation: story-line-reveal 1.2s ease-out both; }
+  .story-inquire { margin-top: 32px; }
+  .story-scroll-hint { display: none; }
+}
+@keyframes story-line-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (max-width: 600px) {
+  .story-chart .story-diagram-wide { display: none; }
+  .story-chart .story-diagram-compact { display: inline; }
+}
+/* Short desktop windows use the same readable chapter layout. */
+@media (min-width: 901px) and (max-height: 699px) {
+  .story-scroll-mobile .story-step { min-height: 45vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-step-visual { opacity: 1; transform: none; transition: none; }
+  .story-step-visual .chart-connector, .story-step-visual .chart-demand { animation: none; }
+}

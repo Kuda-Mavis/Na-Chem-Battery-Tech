@@ -1,0 +1,168 @@
+.app-chem{scroll-margin-top:85px;margin:68px 0 0;--accent:#c3d698;--card:#142b23}.app-chem.app-sulfur{--accent:#dfaa69;--card:#282e30}.app-section-head{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid #cdd4c9;padding:0 0 22px;margin:0 0 26px;gap:18px}.app-overline{font-size:12px;text-transform:uppercase;letter-spacing:.11em;color:#627050;font-weight:bold;margin:0 0 8px}.app-section-head h2{font-size:clamp(30px,4vw,52px);line-height:1.01;margin:0;letter-spacing:-.04em}.app-section-head p:not(.app-overline){margin:13px 0 0;line-height:1.5;color:#53604e}.app-chem-symbol{font-size:clamp(24px,5vw,55px);letter-spacing:-.04em;color:#8b9784;white-space:nowrap}.app-application{display:grid;grid-template-columns:58% 42%;min-height:400px;background:var(--card);color:#fff;border-radius:24px;overflow:hidden;margin:0 0 32px;box-shadow:0 17px 40px #24372720;transform-origin:50% 75%;outline:none}.app-application:nth-of-type(even){grid-template-columns:42% 58%}.app-application:nth-of-type(even) .app-visual{order:2}.app-visual{position:relative;isolation:isolate;overflow:hidden;min-height:400px;background:#26312b;perspective:1000px}.app-depth{position:absolute;inset:-7%;transform:translate3d(var(--dx,0px),var(--dy,0px),0) scale(1.035);will-change:transform;transition:transform .15s ease-out}.app-depth img{height:100%;width:100%;object-fit:cover;display:block}.app-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#111a1b69,transparent 35%);pointer-events:none}.app-caption{position:absolute;bottom:15px;left:18px;color:#ffffffb8;font-size:11px;z-index:2}.app-content{display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,4vw,60px);gap:17px}.app-category{color:var(--accent);font-size:13px;font-weight:700;margin:0}.app-content h3{font-size:clamp(28px,3.55vw,52px);letter-spacing:-.045em;line-height:1.04;margin:0}.app-desc{font-size:17px;color:#dce3dc;line-height:1.65;margin:0}.app-bottom{margin-top:17px;border-top:1px solid #ffffff28;padding-top:19px;display:flex;align-items:center;gap:9px;color:#e6ebe5;font-size:12px}.app-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}.app-js .app-application{opacity:0;transform:perspective(1300px) translateY(70px) rotateX(5deg) scale(.96);transition:opacity .8s,transform .95s cubic-bezier(.2,.75,.2,1)}.app-js .app-application.app-visible,.app-js .app-application:focus-within{opacity:1;transform:perspective(1300px) translateY(0) rotateX(0) scale(1)}/* Continuous camera motion, independent of the scroll reveal. */
+.app-depth img {
+  transform-origin: 50% 50%;
+  animation: cinematic-a 9s cubic-bezier(.42,0,.58,1) infinite alternate;
+  animation-play-state: paused;
+  will-change: transform;
+}
+.app-application.app-in-view .app-depth img {animation-play-state: running}
+.app-application:nth-of-type(2) .app-depth img {animation-name:cinematic-b;animation-duration:10s}
+.app-application:nth-of-type(3) .app-depth img {animation-name:cinematic-c;animation-duration:11s}
+.app-sulfur .app-application:nth-of-type(1) .app-depth img {animation-name:cinematic-b;animation-duration:12s}
+.app-sulfur .app-application:nth-of-type(2) .app-depth img {animation-name:cinematic-c;animation-duration:10s}
+.app-sulfur .app-application:nth-of-type(3) .app-depth img {animation-name:cinematic-a;animation-duration:11s}
+@keyframes cinematic-a {from {transform:scale(1.01) translate3d(-1.5%,1%,0)} to {transform:scale(1.19) translate3d(3%,-2%,0)}}
+@keyframes cinematic-b {from {transform:scale(1.18) translate3d(3%,1%,0)} to {transform:scale(1.02) translate3d(-2%,-1%,0)}}
+@keyframes cinematic-c {from {transform:scale(1.04) translate3d(-1%,-1%,0)} to {transform:scale(1.20) translate3d(2.5%,2%,0)}}
+.app-motion-toggle {font:inherit;font-size:12px;white-space:nowrap;color:#485542;border:1px solid #d6dbcf;border-radius:24px;background:transparent;padding:11px 14px;cursor:pointer}
+.app-motion-toggle:hover,.app-motion-toggle:focus-visible {border-color:#61704a}
+.app-motion-paused .app-depth img{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.app-depth img{animation:none!important;transform:none!important}.app-motion-toggle{display:none}}
+
+.applications-showcase{background:#f6f7f3;color:#16251f}
+.applications-showcase .section-label{border-color:#cdd4c9}
+.applications-showcase .applications-heading p{color:#53604e}
+.app-nav{position:sticky;top:82px;z-index:8;display:flex;gap:10px;align-items:center;justify-content:center;padding:13px 16px;background:rgba(246,247,243,.95);backdrop-filter:blur(12px);border-bottom:1px solid #dce1d5}
+.app-nav a{padding:11px 18px;border:1px solid #d6dbcf;border-radius:40px;font-size:14px;font-weight:600;color:#4e5849}
+.app-nav a.app-active{background:#263a2c;color:white;border-color:#263a2c}
+.app-progress{position:absolute;bottom:-1px;left:0;height:2px;background:#869352;width:0}
+.app-chem{scroll-margin-top:170px}.app-application{padding:0;border:0}.app-content{min-width:0}.app-disclaimer{font-size:13px;line-height:1.6;color:#667267;max-width:950px;margin-top:32px}
+@media(max-width:760px){.app-nav{top:65px;justify-content:flex-start;overflow:auto}.app-nav a{white-space:nowrap;font-size:12px}.app-chem{margin-top:46px}.app-section-head{align-items:start}.app-chem-symbol{font-size:24px}.app-application,.app-application:nth-of-type(even){display:flex;flex-direction:column;margin-bottom:22px}.app-application:nth-of-type(even) .app-visual{order:0}.app-visual{min-height:250px}.app-content{padding:28px;gap:11px}.app-desc{font-size:15px}.app-bottom{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.app-js .app-application{opacity:1;transform:none;transition:none}.app-depth{transform:none;transition:none}}
+
+/* Each following card slides over the card held beneath it. */
+.app-chem { isolation: isolate; }
+.app-application,
+.app-js .app-application,
+.app-js .app-application.app-visible,
+.app-js .app-application:focus-within {
+  position: sticky;
+  top: var(--app-stack-top, 165px);
+  min-height: var(--app-stack-height, 400px);
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.app-application:nth-of-type(1) { z-index: 1; }
+.app-application:nth-of-type(2) { z-index: 2; }
+.app-application:nth-of-type(3) { z-index: 3; }
+@media (prefers-reduced-motion: reduce) {
+  .app-application, .app-js .app-application { position: relative; top: auto; }
+}
+
+
+/* Use the same brand typefaces and reading styles as the main website. */
+.applications-showcase { font-family: var(--font-primary); }
+.app-section-head h2 { font-weight: 400; letter-spacing: -.035em; line-height: 1.05; }
+.app-content h3 { font-weight: 400; letter-spacing: -.6px; line-height: 1.1; }
+.app-desc { font-size: 20px; line-height: 1.65; }
+.app-category, .app-overline { font-weight: 600; }
+.app-nav a { font-family: var(--font-navigation); }
+.app-bottom, .app-disclaimer { font-size: 16px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .app-desc { font-size: 18px; }
+}
+
+
+/* Give the chemistry selector a clean surface above the card stack. */
+.app-nav {
+  top: 82px;
+  padding: 12px 16px;
+  gap: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px #183b2b0a;
+  overflow: hidden;
+}
+.app-nav a { padding: 10px 20px; line-height: 1.4; }
+.app-progress { display: none; }
+.app-application { border-radius: 18px; }
+.app-chem:not(.app-stack-fits) .app-application {
+  position: relative;
+  top: auto;
+}
+@media (max-width: 760px) {
+  .app-nav { top: 76px; justify-content: center; padding: 10px; border-radius: 12px; }
+  .app-nav a { padding: 9px 16px; }
+}
+
+/* A soft sage surface distinguishes the applications section. */
+.applications-showcase { background: #e3e9dc; }
+.applications-showcase .app-nav { background: #edf1e7; border-color: #c5cebc; }
+
+
+
+
+/* Separate the applications introduction from the chemistry groups. */
+.applications-showcase .applications-heading {
+  border-bottom: 1px solid #bec9b5;
+}
+
+
+.applications-showcase h2,
+.applications-showcase h3,
+.applications-showcase h2 em,
+.applications-showcase h3 em {
+  font-family: var(--font-navigation);
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: -.04em;
+  line-height: 1.06;
+}
+
+
+@media (min-width: 1100px) {
+  .applications-showcase .app-content h3 {
+    font-size: clamp(24px, 2.25vw, 38px);
+  }
+  .applications-showcase .app-title-telecommunications {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+}
+
+
+/* Application details pair an informative label with a concrete use case. */
+.app-application-facts { margin: 8px 0 0; }
+.app-application-facts > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid #ffffff28;
+}
+.app-application-facts dt {
+  font-family: var(--font-navigation);
+  font-size: 12px;
+  font-weight: 500;
+  color: #bac8bc;
+}
+.app-application-facts dd {
+  margin: 0;
+  text-align: right;
+  font-family: var(--font-navigation);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #f7f8f2;
+}
+
+/* Make card categories and detail labels easier to read. */
+.applications-showcase .app-category { font-size: 16px; }
+.applications-showcase .app-application-facts dt { font-size: 14px; }
+
+/* Detail rows share the same typography as the card descriptions. */
+.applications-showcase .app-application-facts dt,
+.applications-showcase .app-application-facts dd {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #dce3dc;
+}
+@media (max-width: 760px) {
+  .applications-showcase .app-application-facts dt,
+  .applications-showcase .app-application-facts dd { font-size: 18px; }
+}

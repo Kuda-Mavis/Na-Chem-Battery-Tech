@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183b2b">
+  <meta name="description" content="Explore our research into sodium-ion and sodium-sulfur batteries for stationary energy storage. This page will bring together publications, technical notes and verified findings from both programmes as they become available. Both technologies remain in development.">
+  <title>Scientific corner — Na-Chem Battery Tech Pvt Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;900&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Style.css">
+  <link rel="stylesheet" href="scientific-corner.css">
+  <script src="scroll-progress.js" defer></script>
+</head>
+<body class="inner-page vision-page scientific-page">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="header">
+    <a class="logo header-mark" href="index.html" aria-label="Na-Chem Battery Tech Pvt Ltd home"><img class="company-logo" src="assets/logo.png" alt="Na-Chem Battery Tech" width="397" height="133"></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="index.html#technology">Technology</a>
+      <a href="index.html#applications">Applications</a>
+      <a href="vision.html">Vision</a>
+      <a href="blog.html">Blog</a>
+      <a class="nav-contact" href="inquire.html">Inquire</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="vision section" aria-labelledby="page-title">
+      <span class="eyebrow">SCIENTIFIC CORNER</span>
+      <h1 id="page-title">Explore the science behind <em>our work.</em></h1>
+      <div class="vision-bottom"><p>Discover our sodium-ion and sodium-sulfur battery research, publications and insights.</p></div>
+    </section>
+    <section class="publications section" aria-labelledby="publications-title">
+      <div class="publications-content">
+        <span class="eyebrow">PUBLICATIONS</span>
+        <h2 id="publications-title">Published papers</h2>
+        <p class="publications-intro">Research on sodium-ion and sodium-sulfur batteries, from materials and cell chemistry to stationary energy storage.</p>
+        <div class="publication-list">
+          <!-- Add each published paper as an article using this structure. Replace every placeholder with verified publication details before displaying it, and remove the empty message below when adding the first paper.
+          <article class="publication">
+            <p class="publication-meta">Year · Journal name</p>
+            <h3><a href="https://doi.org/REPLACE-WITH-DOI">Paper title</a></h3>
+            <p class="publication-authors">Author names</p>
+            <p>Short summary of the published research.</p>
+            <a class="publication-link" href="https://doi.org/REPLACE-WITH-DOI">Read paper <span aria-hidden="true">↗</span></a>
+          </article>
+          -->
+          <p class="publications-empty">Published papers will be listed here as they become available.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html" aria-label="Na-Chem Battery Tech Pvt Ltd home"><img class="company-logo" src="assets/logo.png" alt="Na-Chem Battery Tech" width="397" height="133"></a>
+      </div>
+      <nav class="footer-column" aria-label="Company links">
+        <h2>Company</h2>
+        <a href="team.html">Our team</a>
+        <a href="careers.html">Careers</a>
+        <a href="scientific-corner.html" aria-current="page">Scientific corner</a>
+      </nav>
+      <div class="footer-column">
+        <h2>Visit</h2>
+        <a href="inquire.html?interest=visit#inquiry-form">Discuss a visit</a>
+      </div>
+      <div class="footer-column">
+        <h2>Contact</h2>
+        <a href="inquire.html">Make an inquiry</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copyright">© <span id="year">2026</span> Na-Chem Battery Tech Pvt Ltd</span>
+      <nav class="footer-legal" aria-label="Legal links">
+        <a href="imprint.html">Imprint</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const header = document.querySelector('.header');
+    function updateHeader() {
+      header.classList.toggle('is-scrolled', window.scrollY > 48);
+    }
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('pageshow', updateHeader);
+    updateHeader();
+    const toggle = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('#navigation');
+    function closeMenu() { toggle.setAttribute('aria-expanded', 'false'); navigation.classList.remove('open'); }
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open)); navigation.classList.toggle('open', open);
+    });
+    navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
