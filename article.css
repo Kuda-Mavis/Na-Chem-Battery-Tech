@@ -59,6 +59,6 @@
 @media (prefers-reduced-motion: reduce) { .article-next a { transition: none; } }
 
 /* Match the reference's final typography override. */
-body.article-page,
-body.article-page * { font-family: 'Newsreader', Georgia, serif !important; }
+body.article-page main,
+body.article-page main * { font-family: 'Newsreader', Georgia, serif !important; }
 body.article-page .header nav a { font-family: 'DM Sans', system-ui, sans-serif !important; }

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;900&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="Style.css">
-  <link rel="stylesheet" href="inquire.css?v=2">
+  <link rel="stylesheet" href="inquire.css?v=4">
   <script src="scroll-progress.js" defer></script>
 </head>
 <body class="inner-page inquiry-page">
@@ -52,8 +52,10 @@
           <label>Your email *<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
           <fieldset class="email-type full-width">
             <legend>Is this a personal or work email? *</legend>
+            <div class="email-type-options">
             <label class="email-option"><span class="email-option-title">Personal</span><span class="email-option-box"><input type="radio" name="email_type" value="personal" required><span>For individual inquiries</span></span></label>
             <label class="email-option"><span class="email-option-title">Work</span><span class="email-option-box"><input type="radio" name="email_type" value="work" required><span>On behalf of an organisation</span></span></label>
+            </div>
           </fieldset>
           <label id="organisation-field" hidden><span id="organisation-label">Organisation</span><input disabled name="organisation" autocomplete="organization" maxlength="200" placeholder="Organisation name"></label>
           <label>What can we help with? *<select name="interest" required><option value="" disabled selected>Select an option</option><option>Grid-scale energy storage</option><option>Sodium-ion batteries</option><option>Sodium-sulfur batteries</option><option>Research or collaboration</option><option>Arrange a visit</option><option>Other inquiry</option></select></label>

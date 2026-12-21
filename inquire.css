@@ -1,6 +1,6 @@
 /* Contact-page composition from the Afri-AI reference, in Na-Chem colours. */
 body.inquiry-page { background: #f4f3ed; }
-.inquiry-page, .inquiry-page * { font-family: 'Newsreader', Georgia, serif !important; }
+.inquiry-page main, .inquiry-page main * { font-family: 'Newsreader', Georgia, serif !important; }
 .inquiry-page .header nav a { font-family: 'DM Sans', system-ui, sans-serif !important; }
 .inquiry-wrap { width: min(1160px, 90%); margin: 0 auto; }
 .inquiry-page main > section.inquiry-hero { min-height: 0; padding: 162px 0 100px; color: #fff; background: var(--forest-deep); }
@@ -21,13 +21,26 @@ body.inquiry-page { background: #f4f3ed; }
 .inquiry-page .form-fields input:not([type="radio"]),
 .inquiry-page .form-fields select,
 .inquiry-page .form-fields textarea { width: 100%; min-width: 0; padding: 15px 16px; border: 1px solid #ffffff38; border-radius: 10px; color: #fff; background: #ffffff12; font-size: 18px; line-height: 1.45; }
-.inquiry-page .form-fields select { appearance: auto; background-image: none; }
+.inquiry-page .form-fields select {
+ appearance: none;
+ -webkit-appearance: none;
+ min-height: 58px;
+ padding-right: 48px;
+ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat: no-repeat;
+ background-position: right 18px center;
+ background-size: 16px 16px;
+}
+@media (forced-colors: active) {
+ .inquiry-page .form-fields select { appearance: auto; -webkit-appearance: auto; background-image: none; }
+}
 .inquiry-page .form-fields select option { color: var(--forest-deep); background: #fff; }
 .inquiry-page .form-fields textarea { min-height: 145px; resize: vertical; }
 .inquiry-page .form-fields input::placeholder, .inquiry-page .form-fields textarea::placeholder { color: #b8c7b8; opacity: 1; }
 .inquiry-page .form-fields input:focus-visible, .inquiry-page .form-fields select:focus-visible, .inquiry-page .form-fields textarea:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-.inquiry-page .email-type { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; margin: 0; }
-.inquiry-page .email-type legend { text-align: left; font-size: 16px; line-height: 1.4; }
+.inquiry-page .email-type { display: block; min-width: 0; width: 100%; margin: 0; padding: 0; border: 0; }
+.inquiry-page .email-type legend { width: 100%; max-width: 100%; padding: 0; margin-bottom: 12px; text-align: left; font-size: 16px; line-height: 1.4; }
+.inquiry-page .email-type-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .inquiry-page .form-fields .email-type .email-option { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; }
 .inquiry-page .form-fields .email-option > .email-option-title { display: block; color: #fff; font-size: 16px; line-height: 1.4; letter-spacing: .03em; }
 .inquiry-page .form-fields .email-option > .email-option-box { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 15px 16px; border: 1px solid #ffffff38; border-radius: 10px; color: #fff; background: #ffffff12; font-size: 18px; line-height: 1.45; }
@@ -51,7 +64,7 @@ body.inquiry-page { background: #f4f3ed; }
  .inquiry-hero p { font-size: 18px; }
  .inquiry-main { padding: 36px 0 48px; }
  .inquiry-page .inquiry-form { padding: 28px 22px; border-radius: 4px 4px 32px 4px; }
- .inquiry-page .email-type { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+ .inquiry-page .email-type-options { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 
 /* Match the reference name row and field-label rhythm. */
