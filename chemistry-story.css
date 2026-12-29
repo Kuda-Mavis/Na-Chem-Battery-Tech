@@ -248,8 +248,8 @@
 
 /* Use regular weight for chemistry names in the portfolio diagram. */
 .story-plot[data-plot="2"] :is(.chart-route-title, .chart-context-title) { font-weight: 400; }
-.story-plot[data-plot="2"] .chart-route-title { font-size: 20px; }
-.story-plot[data-plot="2"] .chart-context-title { font-size: 18px; }
+.story-plot[data-plot="2"] .chart-route-title { font-size: 19.5px; }
+.story-plot[data-plot="2"] .chart-context-title { font-size: 17.5px; }
 
 @media (min-width: 601px) {
   .story-legend { font-size: 17px; gap: 22px; }
