@@ -26,10 +26,8 @@ batteryModels.forEach(model => {
       await model.updateFraming();
       model.jumpCameraToGoal();
       await model.updateComplete;
-      // Reveal only after a frame has rendered with the final camera settings.
-      await new Promise(resolve => {
-        model.addEventListener('pre-render', () => requestAnimationFrame(resolve), {once: true});
-      });
+      // Allow the camera update to paint without waiting for viewer events.
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       model.closest('.battery-model-slot').classList.remove('has-error');
       model.closest('.battery-model-slot').classList.add('is-loaded');
       updatePreviewStatus();
