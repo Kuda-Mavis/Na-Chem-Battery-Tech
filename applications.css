@@ -111,7 +111,7 @@
   .applications-showcase .applications-heading h2 {
     margin: 0;
     max-width: 13ch;
-    font-size: clamp(49px, 4.7vw, 69px);
+    font-size: clamp(51px, 4.9vw, 72px);
     line-height: 1.08;
     text-wrap: balance;
   }
