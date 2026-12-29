@@ -34,3 +34,71 @@
   .vision-detail-page main > section:not(.vision) { padding: 36px 24px 48px; }
   .vision-outlook-copy > p, .vision-priorities-heading > p { font-size: 18px; }
 }
+
+.vision-development { background: var(--paper); }
+.vision-development-intro { max-width: 740px; margin: 22px 0 36px; color: #53634f; font-size: 20px; line-height: 1.65; }
+/* Retain the shared timeline typography within the Vision page. */
+.vision-development .technology-roadmap-label,
+.vision-development .technology-year,
+.vision-development .technology-milestones h4 { font-family: var(--font-navigation); }
+@media (max-width: 600px) {
+  .vision-development-intro { font-size: 18px; }
+}
+
+.vision-differentiators { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; padding: 0; margin: 0; list-style: none; }
+.vision-differentiators li { padding: 24px 0; border-top: 1px solid var(--line); color: var(--forest); font-size: 20px; font-weight: 400; line-height: 1.65; }
+.vision-differentiators li:last-child { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .vision-differentiators { grid-template-columns: minmax(0, 1fr); }
+  .vision-differentiators li { padding: 18px 0; font-size: 18px; }
+}
+
+.vision-development .technology-roadmap-header { margin-bottom: 24px; border-bottom: 0; }
+.technology-development-stages { display: flex; align-items: center; gap: 18px; margin: 0 0 36px; padding: 0; list-style: none; }
+.technology-development-stages li { display: flex; align-items: center; gap: 18px; flex: 1; color: #d9e7b3; font-size: 20px; font-weight: 400; line-height: 1.5; }
+.technology-development-stages li:not(:last-child)::after { content: ''; flex: 1; border-top: 1px dashed #b6c7a966; }
+.technology-development-stages li:last-child { flex: 0 1 auto; }
+/* Preserve the desktop roadmap composition on phones with a swipeable canvas. */
+@media (max-width: 600px) {
+  .vision-development .technology-roadmap {
+    max-width: 100%; box-sizing: border-box; overflow-x: auto;
+    padding: 28px 24px; overscroll-behavior-x: contain;
+    scrollbar-width: thin; scrollbar-color: #b6c7a9 transparent;
+  }
+  .vision-development .technology-roadmap > * { width: 1100px; box-sizing: border-box; }
+  .vision-development .technology-roadmap-header {
+    flex-direction: row; align-items: center; justify-content: space-between;
+    padding-bottom: 32px; margin-bottom: 24px;
+  }
+  .vision-development .technology-roadmap-key { flex-direction: row; gap: 20px; }
+  .vision-development .technology-roadmap-key span { font-size: 18px; }
+  .vision-development .technology-development-stages { flex-direction: row; gap: 18px; margin-bottom: 36px; }
+  .vision-development .technology-development-stages li { font-size: 20px; }
+  .vision-development .technology-milestones { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .vision-development .technology-milestones > li,
+  .vision-development .technology-milestones > li:last-child { display: block; padding: 0 24px 0 0; }
+  .vision-development .technology-milestones > li:last-child { padding-right: 0; }
+  .vision-development .technology-milestones > li::before { top: 61px; }
+  .vision-development .technology-milestones > li::after {
+    content: ''; display: block; position: absolute;
+    left: 12px; right: 0; top: 66px; bottom: auto; height: 0;
+    border: 0; border-top: 2px solid #b6c7a9;
+  }
+  .vision-development .technology-milestones > li:nth-child(3)::after,
+  .vision-development .technology-milestones > li.is-planned::after { border: 0; border-top: 2px dashed #b6c7a9; }
+  .vision-development .technology-milestones > li:last-child::after { content: none; }
+  .vision-development .technology-year { margin-bottom: 54px; font-size: 30px; }
+  .vision-development .technology-milestones h4 { font-size: 19px; margin-bottom: 14px; }
+  .vision-development .technology-milestones li > p { font-size: 19px; }
+  .vision-development .technology-roadmap-note { font-size: 17px; margin-top: 36px; padding-top: 28px; }
+  .vision-development .technology-roadmap:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
+}
+
+.vision-development .technology-milestones h4 { font-size: 19px; }
+.vision-development .technology-milestones li > p { font-size: 19px; }
+@media (min-width: 601px) {
+  .vision-development .technology-year { font-size: clamp(28px, calc(3vw - 2px), 36px); }
+}
+@media (min-width: 601px) and (max-width: 1100px) {
+  .vision-development .technology-year { font-size: 30px; }
+}

@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#183b2b">
-  <meta name="description" content="Discuss sodium-ion batteries, sodium-sulfur batteries and stationary energy storage research with Na-Chem Battery Tech Pvt Ltd.">
+  <meta name="description" content="Discuss room-temperature sodium–sulfur, sodium-ion and sodium dual-ion batteries, cell development and stationary energy storage with Na-Chem Battery Tech Pvt Ltd.">
   <title>Inquire — Na-Chem Battery Tech Pvt Ltd</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;900&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="Style.css">
   <link rel="stylesheet" href="inquire.css?v=4">
+  <link rel="stylesheet" href="heading-type.css?v=1">
   <script src="scroll-progress.js" defer></script>
 </head>
 <body class="inner-page inquiry-page">
@@ -19,8 +20,8 @@
     <a class="logo header-mark" href="index.html" aria-label="Na-Chem Battery Tech Pvt Ltd home"><img class="company-logo" src="assets/logo.png" alt="Na-Chem Battery Tech" width="397" height="133"></a>
     <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
     <nav id="navigation" aria-label="Main navigation">
-      <a href="index.html#technology">Technology</a>
       <a href="index.html#applications">Applications</a>
+      <a href="technology.html">Technology</a>
       <a href="vision.html">Vision</a>
       <a href="blog.html">Blog</a>
       <a class="nav-contact" href="inquire.html" aria-current="page">Inquire</a>
@@ -31,7 +32,7 @@
     <section class="inquiry-hero" aria-labelledby="inquiry-title">
       <div class="inquiry-wrap">
         <h1 id="inquiry-title">Let’s talk.</h1>
-        <p>Questions about sodium-ion or sodium-sulfur batteries, stationary storage or collaboration? Tell us what you have in mind.</p>
+        <p>Questions about sodium-based batteries, cell and pack development, stationary storage or collaboration? Tell us what you have in mind.</p>
       </div>
     </section>
     <section class="inquiry-main" aria-label="Inquiry form">
@@ -39,7 +40,7 @@
         <div class="inquiry-details">
           <span class="inquiry-kicker">Reach the team</span>
           <h2>We are here to help.</h2>
-          <p>We will respond to your query within 24 hours.</p>
+          <p>Share your application, technical requirements or research interests to start a conversation about our sodium-based battery development.</p>
         </div>
       <!-- Connect this form to the company's inquiry service before launch. -->
       <form class="inquiry-form" id="inquiry-form">
@@ -57,7 +58,7 @@
             </div>
           </fieldset>
           <label id="organisation-field" hidden><span id="organisation-label">Organisation</span><input disabled name="organisation" autocomplete="organization" maxlength="200" placeholder="Organisation name"></label>
-          <label>What can we help with? *<select name="interest" required><option value="" disabled selected>Select an option</option><option>Grid-scale energy storage</option><option>Sodium-ion batteries</option><option>Sodium-sulfur batteries</option><option>Research or collaboration</option><option>Arrange a visit</option><option>Other inquiry</option></select></label>
+          <label>What can we help with? *<select name="interest" required><option value="" disabled selected>Select an option</option><option>Grid-scale energy storage</option><option>Sodium-ion batteries</option><option value="Sodium-sulfur batteries">Room-temperature sodium–sulfur batteries</option><option>Sodium dual-ion batteries</option><option>Cell and pack development</option><option>Research or collaboration</option><option>Arrange a visit</option><option>Other inquiry</option></select></label>
           <label class="full-width">Your message *<textarea name="message" rows="4" required maxlength="5000"></textarea></label>
           <div class="full-width form-submit"><div class="inquiry-actions"><button class="button button-dark" type="submit">Send inquiry</button><button class="button draft-button" type="button" id="save-draft">Save draft</button></div><p id="inquiry-status" role="status"></p></div>
         </div>

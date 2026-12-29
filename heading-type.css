@@ -1,0 +1,8 @@
+/* Match inner-page titles to the homepage; preserve each page's text sizes. */
+.inner-page main :is(h1, h2, h3),
+.inner-page main :is(h1, h2, h3) :is(em, a) {
+  font-family: var(--font-navigation) !important;
+  font-style: normal !important;
+  font-weight: 900 !important;
+  letter-spacing: -.04em;
+}
