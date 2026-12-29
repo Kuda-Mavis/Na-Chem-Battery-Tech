@@ -10,7 +10,9 @@
  const mobileViewport = matchMedia('(max-width: 600px)');
  const mobileScroll = () => mobileViewport.matches && !reducedMotion.matches;
  const shortDesktop = () => !mobileViewport.matches && !media.matches;
- const readingFlow = () => mobileScroll() || shortDesktop();
+ const readingFlow = () => mobileViewport.matches || shortDesktop();
+ const sticky = section.querySelector('.story-sticky');
+ const scrollDistance = () => Math.max(1, section.offsetHeight - innerHeight);
  // Give each mobile chapter its own graphic; the desktop stage stays shared.
  const sourceGraphic = section.querySelector('.story-chart svg');
  steps.forEach((step, index) => {
@@ -61,7 +63,7 @@
   }
   if (!media.matches) return;
   const rect = section.getBoundingClientRect();
-  const progress = Math.max(0, Math.min(.999, -rect.top / (section.offsetHeight - innerHeight)));
+  const progress = Math.max(0, Math.min(.999, -rect.top / scrollDistance()));
   show(Math.floor(progress * 3));
  }
  function configure() {
@@ -77,7 +79,8 @@
  steps.forEach((step, i) => step.querySelector('button').addEventListener('click', () => {
   if (media.matches) {
    const top = scrollY + section.getBoundingClientRect().top;
-   scrollTo({top: top + (section.offsetHeight - innerHeight) * ((i + .15) / 3), behavior: 'smooth'});
+   show(i);
+   scrollTo({top: top + scrollDistance() * ((i + .15) / 3), behavior: 'smooth'});
   } else if (readingFlow()) {
    scrollTo({top: scrollY + steps[i].getBoundingClientRect().top - 24, behavior: 'smooth'});
    show(i);
@@ -86,6 +89,12 @@
  let queued = false;
  addEventListener('scroll', () => {if (!queued) {queued = true;requestAnimationFrame(() => {queued = false;sync();});}}, {passive:true});
  addEventListener('resize', configure);
+ addEventListener('pageshow', configure);
+ document.fonts.ready.then(configure);
+ if ('ResizeObserver' in window) {
+  new ResizeObserver(sync).observe(section);
+  new ResizeObserver(sync).observe(sticky);
+ }
  media.addEventListener('change', configure);
  mobileViewport.addEventListener('change', configure);
  reducedMotion.addEventListener('change', configure);

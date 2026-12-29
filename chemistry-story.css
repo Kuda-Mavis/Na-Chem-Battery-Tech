@@ -181,6 +181,30 @@
   .story-scroll-hint { display: none; }
 }
 @keyframes story-line-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (min-width: 601px) and (prefers-reduced-motion: no-preference) {
+  .story-chart .story-plot.is-active .chart-connector,
+  .story-chart .story-plot.is-active .chart-demand {
+    animation: story-line-reveal 1.2s ease-out both;
+  }
+  .story-chart .story-plot.is-active .chart-solar,
+  .story-chart .story-plot.is-active .chart-storage {
+    animation: story-area-reveal 1s ease-out both;
+  }
+  .story-chart .story-plot.is-active .chart-route-box,
+  .story-chart .story-plot.is-active .chart-source-tile {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: story-node-reveal .7s ease-out both;
+  }
+}
+@keyframes story-area-reveal {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes story-node-reveal {
+  from { opacity: 0; transform: scale(.95); }
+  to { opacity: 1; transform: scale(1); }
+}
 @media (max-width: 600px) {
   .story-chart .story-diagram-wide { display: none; }
   .story-chart .story-diagram-compact { display: inline; }
