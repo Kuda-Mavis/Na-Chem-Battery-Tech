@@ -3,7 +3,7 @@
  if (!section) return;
  const steps = [...section.querySelectorAll('.story-step')];
  const plots = [...section.querySelectorAll('.story-plot')];
- const accessible = ['Illustrative energy flow: solar generation and stored energy across a day', 'India’s battery challenge: rising demand, gaps in domestic cell manufacturing and midstream supply chains, and reliance on imported cells and refined materials', 'Three sodium-based chemistries in development: flagship room-temperature sodium–sulfur for stationary storage, sodium-ion and sodium dual-ion'];
+ const accessible = ['Illustrative energy flow: solar generation and stored energy across a day', 'Growing battery demand: rising demand, gaps in domestic cell manufacturing and midstream supply chains, and reliance on imported cells and refined materials', 'Three sodium-based chemistries in development: flagship room-temperature sodium–sulfur for stationary storage, sodium-ion and sodium dual-ion'];
  const media = matchMedia('(min-width: 601px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
  let active = -1;

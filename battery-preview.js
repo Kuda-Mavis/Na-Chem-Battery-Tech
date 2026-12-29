@@ -18,12 +18,20 @@ batteryModels.forEach(model => {
     if (!event.ctrlKey && !event.metaKey) event.stopImmediatePropagation();
   }, { capture: true, passive: true });
   const showModel = () => {
-    model.closest('.battery-model-slot').classList.add('is-loaded');
-    updatePreviewStatus();
+    model.jumpCameraToGoal();
+    requestAnimationFrame(() => {
+      model.jumpCameraToGoal();
+      requestAnimationFrame(() => {
+        model.closest('.battery-model-slot').classList.remove('has-error');
+        model.closest('.battery-model-slot').classList.add('is-loaded');
+        updatePreviewStatus();
+      });
+    });
   };
   model.addEventListener('load', showModel);
   model.addEventListener('error', () => {
     model.closest('.battery-model-slot').classList.remove('is-loaded');
+    model.closest('.battery-model-slot').classList.add('has-error');
     previewStatus.hidden = false;
   });
   if (model.loaded) showModel();
@@ -31,7 +39,7 @@ batteryModels.forEach(model => {
 customElements.whenDefined('model-viewer').then(() => {
   batteryModels.forEach(model => {
     if (model.loaded) {
-      model.closest('.battery-model-slot').classList.add('is-loaded');
+      model.jumpCameraToGoal();
     }
   });
   updatePreviewStatus();

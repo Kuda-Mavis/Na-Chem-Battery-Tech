@@ -146,12 +146,12 @@
 .technology-page .technology-architecture-grid .technology-architecture { width: 100%; max-width: none; margin: 0; }
 
 /* Shared image stage and persistent chapter options, matching the homepage story. */
-.technology-page .cell-showcase { position: relative; background: #b8cec0; color: #183b2b; padding-top: 64px; padding-bottom: 48px; }
+.technology-page .cell-showcase { position: relative; background: #284b3c; color: #f7f8f2; padding-top: 64px; padding-bottom: 48px; }
 .cell-showcase-heading { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 18px 6%; margin-bottom: 32px; }
-.technology-page .cell-showcase .eyebrow { display: block; grid-column: 1 / -1; color: #53634f; margin-bottom: 0; }
-.technology-page .cell-showcase h2 { color: #183b2b; margin: 0; font-size: clamp(43px, 5vw, 75px); }
-.technology-page .cell-showcase h2 span { font: inherit; letter-spacing: inherit; color: #53634f; }
-.technology-page .cell-showcase-heading > p { margin: 0; padding-bottom: 4px; max-width: 38ch; text-wrap: pretty; color: #53634f; font: 400 21px/1.65 var(--font-primary); }
+.technology-page .cell-showcase .eyebrow { display: block; grid-column: 1 / -1; color: #d7e3cc; margin-bottom: 0; }
+.technology-page .cell-showcase h2 { color: #f7f8f2; margin: 0; font-size: clamp(43px, 5vw, 75px); }
+.technology-page .cell-showcase h2 span { font: inherit; letter-spacing: inherit; color: #d7e3cc; }
+.technology-page .cell-showcase-heading > p { margin: 0; padding-bottom: 4px; max-width: 38ch; text-wrap: pretty; color: #d3dfd3; font: 400 21px/1.65 var(--font-primary); }
 .cell-showcase-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 6%; align-items: start; }
 .cell-showcase-images { display: grid; min-width: 0; }
 .cell-showcase-stage { position: relative; isolation: isolate; overflow: hidden; margin: 0; min-width: 0; border-radius: 24px; background: #26312b; box-shadow: 0 17px 40px #00000026; }
@@ -161,15 +161,15 @@
 .cell-showcase-stage img { padding: 0; background: #fff; }
 .technology-page .cell-showcase-stage figcaption { margin: 0; padding: 12px 18px; color: #bac8b5; background: #0c1813; font: 400 18px/1.5 var(--font-primary); }
 .cell-showcase-images { border-radius: 24px; }
-.cell-format { min-width: 0; border-top: 1px solid #183b2b30; }
-.cell-format.is-current { border-top-color: #627050; }
+.cell-format { min-width: 0; border-top: 1px solid #ffffff30; }
+.cell-format.is-current { border-top-color: #c4d7b6; }
 .cell-format:first-child { border-top: 0; }
 .technology-page .cell-format h3 { margin: 0; }
-.cell-format button { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; width: 100%; padding: 20px 0; border: 0; background: transparent; cursor: pointer; text-align: left; color: #53634f; }
-.cell-format.is-current button { color: #183b2b; }
+.cell-format button { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; width: 100%; padding: 20px 0; border: 0; background: transparent; cursor: pointer; text-align: left; color: #c3d2c3; }
+.cell-format.is-current button { color: #f7f8f2; }
 .technology-page .cell-format button span { font: 900 clamp(22px, calc(2.35vw - 2px), 32px)/1.2 var(--font-navigation); letter-spacing: -.04em; }
 .technology-page .cell-format button strong { font: 900 clamp(26px, 2.5vw, 36px)/1.06 var(--font-navigation); letter-spacing: -.04em; }
-.technology-page .cell-format-details p { margin: 0; padding-bottom: 24px; color: #53634f; font: 400 21px/1.65 var(--font-primary); }
+.technology-page .cell-format-details p { margin: 0; padding-bottom: 24px; color: #d3dfd3; font: 400 21px/1.65 var(--font-primary); }
 .cell-format-details[hidden] { display: none !important; }
 .cell-format-visual { display: none; }
 .cell-image-enhanced .cell-showcase-images .cell-showcase-stage { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .45s ease; }
@@ -263,7 +263,7 @@
 
 /* Soft studio backdrops for the supplied cell photographs. */
 .cell-showcase .cell-photo-trigger { display: block; position: relative; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
-.cell-photo-trigger:focus-visible { outline: 3px solid #183b2b; outline-offset: -5px; }
+.cell-photo-trigger:focus-visible { outline: 3px solid #627050; outline-offset: -5px; }
 .cell-viewer-open { overflow: hidden; }
 .cell-photo-viewer { width: min(920px, 94vw); max-width: 94vw; max-height: 90dvh; padding: 0; border: 1px solid #ffffff55; border-radius: 18px; background: #e5eadf; color: #183b2b; }
 .cell-photo-viewer::backdrop { background: #07120de0; }
@@ -277,9 +277,7 @@
 .cell-photo-canvas { width: 100%; }
 .cell-photo-canvas img { display: block; width: 100%; height: auto; }
 .technology-page .cell-showcase .cell-showcase-stage {
-  background:
-    radial-gradient(ellipse at 50% 88%, #315c4933 0%, transparent 48%),
-    radial-gradient(ellipse at 48% 36%, #f4f8ed 0%, #dce9d8 46%, #91b29c 100%);
+  background: #faf7ef;
   border: 1px solid #f0f7eaaa;
   box-shadow: inset 0 1px 0 #ffffffbb, inset 0 -20px 48px #315c4912, 0 18px 36px #183b2b26;
 }

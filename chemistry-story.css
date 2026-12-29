@@ -224,8 +224,14 @@
 
 /* Use regular weight for chemistry names in the portfolio diagram. */
 .story-plot[data-plot="2"] :is(.chart-route-title, .chart-context-title) { font-weight: 400; }
-.story-plot[data-plot="2"] .chart-route-title { font-size: 20.5px; }
-.story-plot[data-plot="2"] .chart-context-title { font-size: 18.5px; }
+.story-plot[data-plot="2"] .chart-route-title { font-size: 20px; }
+.story-plot[data-plot="2"] .chart-context-title { font-size: 18px; }
+
+#story-answer-2 { container-type: inline-size; }
+#story-answer-2 h2 {
+  white-space: nowrap;
+  font-size: min(20px, 3.5cqw);
+}
 
 @media (min-width: 601px) {
   .story-legend { font-size: 17px; gap: 22px; }
