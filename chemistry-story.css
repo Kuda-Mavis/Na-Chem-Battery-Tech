@@ -251,12 +251,6 @@
 .story-plot[data-plot="2"] .chart-route-title { font-size: 20px; }
 .story-plot[data-plot="2"] .chart-context-title { font-size: 18px; }
 
-#story-answer-2 { container-type: inline-size; }
-#story-answer-2 h2 {
-  white-space: nowrap;
-  font-size: min(21px, 3.7cqw);
-}
-
 @media (min-width: 601px) {
   .story-legend { font-size: 17px; gap: 22px; }
 }
